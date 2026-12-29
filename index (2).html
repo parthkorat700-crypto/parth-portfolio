@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Parth Korat — Python Developer and aspiring AI Engineer.">
+  <title>Parth Korat | Python Developer & AI Engineer</title>
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #657086;
+      --line: #e7ebf1;
+      --blue: #2457d6;
+      --blue-dark: #1743b3;
+      --pale: #f5f8ff;
+      --white: #fff;
+      --shadow: 0 18px 55px rgba(23, 32, 51, .07);
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--ink); background: var(--white);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1100px, calc(100% - 40px)); margin: 0 auto; }
+    header {
+      position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.92);
+      backdrop-filter: blur(14px); border-bottom: 1px solid var(--line);
+    }
+    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-weight: 800; letter-spacing: -.04em; font-size: 1.2rem; }
+    .brand span { color: var(--blue); }
+    .nav-links { display: flex; align-items: center; gap: 25px; color: var(--muted); font-size: .92rem; }
+    .nav-links a:hover { color: var(--blue); }
+    .menu-button { display: none; border: 1px solid var(--line); background: white; border-radius: 10px; padding: 8px 12px; font: inherit; }
+    .hero { padding: 92px 0 82px; background: radial-gradient(circle at 85% 15%, #edf3ff 0, transparent 32%), linear-gradient(180deg, #fbfcff, #fff); }
+    .hero-grid { display: grid; grid-template-columns: 1.4fr .8fr; gap: 55px; align-items: center; }
+    .eyebrow { display: inline-flex; gap: 9px; align-items: center; padding: 7px 12px; border: 1px solid #dce6ff; border-radius: 999px; color: var(--blue); background: #f7f9ff; font-size: .82rem; font-weight: 700; }
+    .dot { width: 8px; height: 8px; background: #25a56a; border-radius: 50%; }
+    h1 { margin: 22px 0 18px; font-size: clamp(2.7rem, 6vw, 4.8rem); line-height: 1.06; letter-spacing: -.065em; }
+    h1 span { color: var(--blue); }
+    .lead { max-width: 650px; color: var(--muted); font-size: 1.12rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 12px 19px; border-radius: 11px; font-weight: 700; border: 1px solid var(--line); transition: .2s; }
+    .btn-primary { background: var(--blue); color: white; border-color: var(--blue); box-shadow: 0 8px 20px rgba(36,87,214,.18); }
+    .btn-primary:hover { background: var(--blue-dark); transform: translateY(-2px); }
+    .btn-secondary:hover { border-color: #b9c9ef; color: var(--blue); }
+    .profile-card { padding: 28px; border: 1px solid var(--line); border-radius: 24px; background: rgba(255,255,255,.88); box-shadow: var(--shadow); }
+    .avatar { width: 76px; height: 76px; display: grid; place-items: center; border-radius: 22px; background: linear-gradient(135deg, #dce8ff, #f0f4ff); color: var(--blue); font-size: 1.8rem; font-weight: 800; }
+    .profile-card h2 { margin: 18px 0 4px; font-size: 1.25rem; }
+    .profile-card p { margin: 0; color: var(--muted); }
+    .quick-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
+    .fact { padding: 13px; background: var(--pale); border-radius: 13px; }
+    .fact strong { display: block; font-size: 1.12rem; }
+    .fact small { color: var(--muted); }
+    section { padding: 78px 0; }
+    .section-head { max-width: 650px; margin-bottom: 32px; }
+    .kicker { color: var(--blue); text-transform: uppercase; letter-spacing: .13em; font-size: .75rem; font-weight: 800; }
+    h2.section-title { margin: 8px 0 10px; font-size: clamp(2rem, 4vw, 2.7rem); line-height: 1.15; letter-spacing: -.045em; }
+    .section-intro { margin: 0; color: var(--muted); }
+    .about-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 24px; }
+    .panel { padding: 27px; border: 1px solid var(--line); border-radius: var(--radius); background: white; }
+    .panel p { color: var(--muted); margin-top: 0; }
+    .education-item { border-left: 3px solid var(--blue); padding-left: 17px; }
+    .education-item strong { display: block; }
+    .education-item span { color: var(--muted); font-size: .92rem; }
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .skill-card { padding: 22px; border: 1px solid var(--line); border-radius: 16px; }
+    .skill-card h3 { margin: 0 0 12px; font-size: 1.05rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag { padding: 6px 10px; border-radius: 8px; background: var(--pale); color: #40516f; font-size: .83rem; }
+    .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .project-card { padding: 25px; border: 1px solid var(--line); border-radius: 18px; transition: .2s; }
+    .project-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .project-number { color: var(--blue); font-weight: 800; font-size: .82rem; }
+    .project-card h3 { margin: 8px 0; font-size: 1.18rem; }
+    .project-card p { color: var(--muted); margin: 0 0 15px; }
+    .project-note { color: #7b8495; font-size: .82rem; }
+    .experience { background: #fafbfe; }
+    .timeline { border-left: 2px solid #dbe5fb; padding-left: 24px; }
+    .timeline-card { position: relative; padding: 0 0 5px; }
+    .timeline-card:before { content: ""; position: absolute; left: -32px; top: 7px; width: 12px; height: 12px; border-radius: 50%; background: var(--blue); border: 3px solid #eaf0ff; }
+    .timeline-card h3 { margin: 0 0 3px; }
+    .timeline-card .meta { color: var(--blue); font-size: .9rem; font-weight: 700; }
+    .timeline-card p { color: var(--muted); }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .service { padding: 22px; border: 1px solid var(--line); border-radius: 16px; }
+    .service .icon { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; background: var(--pale); color: var(--blue); font-weight: 800; }
+    .service h3 { margin: 14px 0 6px; font-size: 1.05rem; }
+    .service p { margin: 0; color: var(--muted); font-size: .93rem; }
+    .contact { background: #f7f9ff; }
+    .contact-box { display: flex; justify-content: space-between; align-items: center; gap: 25px; padding: 34px; border: 1px solid #e1e9fb; border-radius: 22px; background: white; }
+    .contact-box p { margin-bottom: 0; color: var(--muted); }
+    .socials { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    footer { padding: 25px 0; color: var(--muted); font-size: .88rem; border-top: 1px solid var(--line); }
+    footer .container { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    @media (max-width: 800px) {
+      .hero-grid, .about-grid { grid-template-columns: 1fr; }
+      .hero { padding: 65px 0; }
+      .skills-grid, .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; position: absolute; top: 72px; left: 0; right: 0; padding: 18px 22px; background: white; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; }
+      .nav-links.open { display: flex; }
+      .menu-button { display: block; }
+    }
+    @media (max-width: 560px) {
+      .container { width: min(100% - 30px, 1100px); }
+      section { padding: 58px 0; }
+      .skills-grid, .projects, .services-grid { grid-template-columns: 1fr; }
+      .contact-box { align-items: flex-start; flex-direction: column; padding: 25px; }
+      .quick-facts { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container">
+      <a class="brand" href="#home">Parth<span>.</span></a>
+      <button class="menu-button" id="menuButton" aria-label="Open navigation" aria-expanded="false">Menu</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a>
+        <a href="#experience">Experience</a><a href="#services">Services</a><a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow"><span class="dot"></span> Open to freelance opportunities</div>
+          <h1>Hi, I'm Parth.<br><span>Python Developer</span><br>& Aspiring AI Engineer.</h1>
+          <p class="lead">I build practical solutions with Python, data and machine learning. I'm currently expanding my skills in Generative AI, LLMs and RAG to create useful AI-powered applications.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#projects">View my work <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-secondary" href="mailto:parthkorat700@gmail.com">Contact me</a>
+          </div>
+        </div>
+        <aside class="profile-card">
+          <div class="avatar">PK</div>
+          <h2>Parth Korat</h2>
+          <p>Python Developer · AI Engineering</p>
+          <div class="quick-facts">
+            <div class="fact"><strong>MSc IT</strong><small>2025–2027</small></div>
+            <div class="fact"><strong>2 months</strong><small>Python internship</small></div>
+            <div class="fact"><strong>Python</strong><small>Core skill</small></div>
+            <div class="fact"><strong>AI & ML</strong><small>Career focus</small></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">About me</div>
+          <h2 class="section-title">Curious about technology. Focused on building.</h2>
+          <p class="section-intro">A short introduction to my education, experience and interests.</p>
+        </div>
+        <div class="about-grid">
+          <div class="panel">
+            <p>I'm Parth Korat, currently pursuing a Master's degree in Information Technology. I have completed a two-month Python development internship and built a foundation in programming, databases and machine learning.</p>
+            <p>I'm interested in Artificial Intelligence and Data Science, and I'm continuing to learn Generative AI, Large Language Models and Retrieval-Augmented Generation (RAG). I enjoy learning by building projects and solving practical problems.</p>
+          </div>
+          <div class="panel">
+            <div class="education-item">
+              <strong>Master of Science in Information Technology</strong>
+              <span>2025–2027 · Currently pursuing</span>
+            </div>
+            <div style="height:22px"></div>
+            <div class="education-item">
+              <strong>Python Development Internship</strong>
+              <span>2 months · Internship experience</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" style="background:#fafbfe">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Technical skills</div>
+          <h2 class="section-title">Tools and technologies</h2>
+          <p class="section-intro">Skills I've studied and am developing through practice and projects.</p>
+        </div>
+        <div class="skills-grid">
+          <div class="skill-card"><h3>Programming</h3><div class="tags"><span class="tag">Python</span><span class="tag">Programming fundamentals</span></div></div>
+          <div class="skill-card"><h3>Data & Databases</h3><div class="tags"><span class="tag">SQL</span><span class="tag">Data processing</span><span class="tag">Data analysis</span></div></div>
+          <div class="skill-card"><h3>Machine Learning</h3><div class="tags"><span class="tag">Machine Learning</span><span class="tag">Model evaluation</span></div></div>
+          <div class="skill-card"><h3>Deep Learning</h3><div class="tags"><span class="tag">Deep Learning</span><span class="tag">PyTorch</span></div></div>
+          <div class="skill-card"><h3>Generative AI</h3><div class="tags"><span class="tag">GenAI</span><span class="tag">LLMs</span><span class="tag">RAG</span></div></div>
+          <div class="skill-card"><h3>Development interests</h3><div class="tags"><span class="tag">FastAPI</span><span class="tag">Docker</span><span class="tag">Cloud deployment</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Selected work</div>
+          <h2 class="section-title">Projects</h2>
+          <p class="section-intro">A selection of academic and practical work. Add repository links and project screenshots before sharing this portfolio with clients.</p>
+        </div>
+        <div class="projects">
+          <article class="project-card">
+            <div class="project-number">01 · Academic project</div>
+            <h3>EduGenAI — AI-Based MCQ Generation System</h3>
+            <p>An academic project focused on an intelligent generative AI-based system for creating multiple-choice questions from learning content.</p>
+            <span class="project-note">Add the technology stack, demo and GitHub repository when ready.</span>
+          </article>
+          <article class="project-card">
+            <div class="project-number">02 · Portfolio project</div>
+            <h3>Python Automation Project</h3>
+            <p>Showcase a Python script that automates a repetitive task, such as organizing files or processing CSV data.</p>
+            <span class="project-note">Replace this description with your completed project and repository link.</span>
+          </article>
+          <article class="project-card">
+            <div class="project-number">03 · Portfolio project</div>
+            <h3>SQL Data Analysis</h3>
+            <p>Present a small data analysis project using SQL queries to answer practical questions from a sample dataset.</p>
+            <span class="project-note">Add dataset details, example queries and repository link.</span>
+          </article>
+          <article class="project-card">
+            <div class="project-number">04 · Portfolio project</div>
+            <h3>Machine Learning / AI Application</h3>
+            <p>Feature a working prediction model or an AI application once you have completed and tested it.</p>
+            <span class="project-note">Add the problem, approach, results and demo link after completion.</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="experience" id="experience">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Experience</div>
+          <h2 class="section-title">Learning through practical experience</h2>
+        </div>
+        <div class="timeline">
+          <div class="timeline-card">
+            <h3>Python Development Intern</h3>
+            <div class="meta">2-month internship</div>
+            <p>Gained practical exposure to Python development and programming workflows. Add the company name, dates and specific responsibilities here before publishing.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Freelance services</div>
+          <h2 class="section-title">How I can help</h2>
+          <p class="section-intro">Services to offer when the scope matches my current skills and experience.</p>
+        </div>
+        <div class="services-grid">
+          <div class="service"><div class="icon">Py</div><h3>Python scripting</h3><p>Simple Python scripts, file handling and task automation.</p></div>
+          <div class="service"><div class="icon">SQL</div><h3>SQL assistance</h3><p>Writing queries, filtering data and basic database tasks.</p></div>
+          <div class="service"><div class="icon">DA</div><h3>Data processing</h3><p>Cleaning and organizing structured data for analysis.</p></div>
+          <div class="service"><div class="icon">ML</div><h3>Basic ML projects</h3><p>Small machine learning experiments and academic prototypes.</p></div>
+          <div class="service"><div class="icon">AI</div><h3>AI prototypes</h3><p>Learning-focused AI and LLM application prototypes.</p></div>
+          <div class="service"><div class="icon">API</div><h3>Python API development</h3><p>Beginner-level API work as demonstrated by completed projects.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <div>
+            <div class="kicker">Get in touch</div>
+            <h2 class="section-title" style="margin-bottom:8px">Have a project in mind?</h2>
+            <p>Feel free to contact me about suitable freelance projects, collaboration or opportunities.</p>
+            <div class="socials">
+              <a class="btn btn-primary" href="mailto:parthkorat700@gmail.com">Email me</a>
+              <a class="btn btn-secondary" href="https://github.com/parthkorat700-crypto" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <a class="btn btn-secondary" href="https://www.linkedin.com/in/parth-korat-341410370/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span>© <span id="year"></span> Parth Korat. All rights reserved.</span>
+      <span>Built with care · Python Developer & Aspiring AI Engineer</span>
+    </div>
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const menuButton = document.getElementById("menuButton");
+    const navLinks = document.getElementById("navLinks");
+    menuButton.addEventListener("click", () => {
+      const open = navLinks.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(open));
+    });
+    navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuButton.setAttribute("aria-expanded", "false");
+    }));
+  </script>
+</body>
+</html>
